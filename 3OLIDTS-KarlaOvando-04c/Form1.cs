@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;//libreria de lectura y escritura
+using System.Text.RegularExpressions; //Libreria para la validación de formato de texto
 
 namespace _3OLIDTS_KarlaOvando_04c
 {
@@ -16,8 +17,76 @@ namespace _3OLIDTS_KarlaOvando_04c
         public Form1()
         {
             InitializeComponent();
+            //Creacion de manejadores de eventos
+            tbNombre.TextChanged += validarNombre;
+            tbApellido.TextChanged += validarApellidos;
+            tbEstatura.TextChanged += validarEstatura;
+            tbEdad.TextChanged += validarEdad;
+            tbTelefono.Leave += validarTelefono;
+        }
+        private void validarNombre(object sender, EventArgs e)
+        {
+            TextBox textbox = (TextBox)sender;
+            if (!EsTextoValido(textbox.Text))
+            {
+                MessageBox.Show("Ingrese valores correctos para el nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+        private void validarEdad(object sender, EventArgs e)
+        {
+
+
+        }
+        private void validarApellidos(object sender, EventArgs e)
+        {
+
+
+        }
+        private void validarTelefono(object sender, EventArgs e)
+        {
+
+
+        }
+        private void validarEstatura(object sender, EventArgs e)
+        {
+
+
         }
 
+        private bool EsEnteroValido(string valor)
+        {
+            int resultado;
+            return int.TryParse(valor, out resultado);
+
+            //return false;
+
+        }
+
+        private bool EsDecimalValido(string valor)
+        {
+            decimal resultado;
+            return decimal.TryParse(valor, out resultado);
+
+            //return false;
+
+        }
+
+        private bool EsEnteroValido10Digitos(string valor)
+        {
+            long resultado;
+            return long.TryParse(valor, out resultado) && valor.Length == 10;
+
+            //return false;
+
+        }
+
+
+        private bool EsTextoValido(string valor)
+        {
+
+            return Regex.IsMatch(valor, @"^{[A-Za-z\s]+$");
+        }
         private void lbNombre_Click(object sender, EventArgs e)
         {
 
